@@ -37,9 +37,9 @@ outputs:
         - pyjwt >=2.15.0,<3
         - pydantic >=2.11.9,<2.13.0
         - rich >=13.7.1
-        - opentelemetry-api >=1.45.1,<2
-        - opentelemetry-sdk >=1.45.1,<2
-        - opentelemetry-exporter-otlp-proto-http >=1.45.1,<2
+        - opentelemetry-api >=1.45.2,<2
+        - opentelemetry-sdk >=1.45.2,<2
+        - opentelemetry-exporter-otlp-proto-http >=1.45.2,<2
         - tomli >=2.0.2,<2.1.0
     tests:
       - python:
@@ -76,7 +76,7 @@ outputs:
         - ${{ pin_subpackage('crewai-core', exact=True) }}
         - click >=8.1.7,<9
         - pydantic >=2.11.9,<2.13.0
-        - pydantic-settings >=2.14.1,<3
+        - pydantic-settings >=2.14.2,<3
         - appdirs >=1.4.4,<1.5.0
         - cryptography >=42.0
         - httpx >=0.28.1,<0.29.0
@@ -133,9 +133,10 @@ outputs:
         - instructor >=1.3.3,<1.16
         - pdfplumber >=0.11.4,<0.12.0
         - regex >=2026.1.15,<2026.2.0
-        - opentelemetry-api >=1.45.1,<2
-        - opentelemetry-sdk >=1.45.1,<2
-        - opentelemetry-exporter-otlp-proto-http >=1.45.1,<2
+        - opentelemetry-api >=1.45.2,<2
+        - opentelemetry-sdk >=1.45.2,<2
+        - opentelemetry-exporter-otlp-proto-http >=1.45.2,<2
+        - qdrant-client >=1.14.3,<1.15.0
         - chromadb >=1.5.9,<1.6.0
         - tokenizers >=0.21,<1
         - openpyxl >=3.1.5,<3.2.0
@@ -197,6 +198,9 @@ outputs:
         - requests >=2.33.0,<3
         - tiktoken >=0.8.0,<0.13
         - beautifulsoup4 >=4.13.4,<5
+        # upstream: soupsieve>=4.0 on python>=3.11.5, >=2.10 otherwise;
+        # noarch can't express the marker, so use the lower floor
+        - soupsieve >=2.10
         - python-docx >=1.2.0,<1.3.0
         - youtube-transcript-api >=1.2.2,<1.3.0
         - pymupdf >=1.26.6,!=1.28.*,<3
@@ -235,8 +239,8 @@ outputs:
         - aiocache >=0.12.3,<0.13.0
         - aiofiles >=24.1.0,<24.2.0
         - tinytag >=2.3.0,<3
-        - av >=13.0.0,<13.1.0
         - pydantic >=2.11.9,<2.13.0
+        - av >=18.1.0,<20
     tests:
       - python:
           imports:
